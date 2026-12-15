@@ -194,7 +194,10 @@ altering some of the default settings.
   }
   ```
 
-* `service_ensure` (`running`): Whether the unattended-upgrades service should be running.
+* `service_ensure` (`running`): Whether the `unattended-upgrades` service should be running.
+  The service performs upgrades during shutdown (`install_on_shutdown`). It is not the
+  periodic upgrade runner: stopping it does not stop the periodic upgrades. To disable
+  those, set `unattended_upgrades::enable` to `0`.
 * `service_enable` (`true`): Whether the service should be enabled at boot.
 
 ## Limitations
