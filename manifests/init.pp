@@ -33,7 +33,7 @@
 # @param sender
 #   Email sender address.
 # @param size
-#   Maximum size of the download in MB.
+#   Maximum size of the apt package cache in MB.
 # @param update
 #   Run `apt-get update` automatically. Accepts an integer (number of days),
 #   the string 'always', or a time interval with suffixes ('s' for seconds,
