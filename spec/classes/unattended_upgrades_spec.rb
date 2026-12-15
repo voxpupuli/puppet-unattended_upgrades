@@ -36,6 +36,14 @@ describe 'unattended_upgrades' do
       it { is_expected.to create_file(file_unattended).without_content(%r{Unattended-Upgrade::Sender}) }
     end
 
+    context 'when disabled' do
+      let(:params) { { enable: 0 } }
+
+      it { is_expected.to compile.with_all_deps }
+      it { is_expected.to contain_apt__conf('unattended-upgrades').with_ensure('absent') }
+      it { is_expected.to contain_apt__conf('periodic').with_ensure('absent') }
+    end
+
     context 'set all the things' do
       let :params do
         {

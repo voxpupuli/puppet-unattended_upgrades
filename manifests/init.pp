@@ -154,6 +154,7 @@ class unattended_upgrades (
   }
 
   apt::conf { 'unattended-upgrades':
+    ensure        => stdlib::ensure(Boolean($enable)),
     priority      => 50,
     content       => epp("${module_name}/unattended-upgrades.epp", {
       auto => $_auto,
@@ -164,6 +165,7 @@ class unattended_upgrades (
   }
 
   apt::conf { 'periodic':
+    ensure        => stdlib::ensure(Boolean($enable)),
     priority      => 10,
     content       => epp("${module_name}/periodic.epp", {
       age                  => $_age,
