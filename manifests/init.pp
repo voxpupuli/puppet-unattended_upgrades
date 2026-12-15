@@ -15,7 +15,9 @@
 # @param dl_limit
 #   Limit the download speed in KB/s.
 # @param enable
-#   Enable unattended-upgrades.
+#   Enable apt's periodic jobs that run updates and unattended upgrades.
+#   Set this parameter to `0` to disable the periodic update and upgrade jobs.
+#   This does not disable upgrades performed on shutdown.
 # @param install_on_shutdown
 #   Install upgrades on shutdown.
 # @param mail
@@ -69,9 +71,14 @@
 # @param dpkg_options
 #   Array of dpkg options.
 # @param service_ensure
-#   Specifies whether the service should be running.
+#   Specifies whether the `unattended-upgrades` service should be running.
+#   The service performs upgrades during shutdown (`install_on_shutdown`).
+#   It is not the periodic upgrade runner: stopping it does not stop the
+#   periodic upgrades, which come from apt's periodic timers. To disable the
+#   periodic jobs, set `unattended_upgrades::enable` to `0`.
 # @param service_enable
-#   Specifies whether the service should be enabled at boot.
+#   Specifies whether the `unattended-upgrades` service should be enabled at
+#   boot.
 #
 class unattended_upgrades (
   Unattended_upgrades::Age                  $age                    = {},
