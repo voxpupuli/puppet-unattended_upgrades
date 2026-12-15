@@ -30,9 +30,9 @@ Unattended-Upgrade::Package-Whitelist {
 	"<%= $_package %>";
 <% } -%>
 };
+<% } -%>
 <% if $unattended_upgrades::whitelist_strict != undef { -%>
 Unattended-Upgrade::Package-Whitelist-Strict "<%= $unattended_upgrades::whitelist_strict %>";
-<% } -%>
 <% } -%>
 
 // List of days in the week that updates should be applied.

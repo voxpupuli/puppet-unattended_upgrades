@@ -203,6 +203,18 @@ describe 'unattended_upgrades' do
       end
     end
 
+    context 'whitelist_strict without whitelist' do
+      let(:params) { { whitelist_strict: true } }
+
+      it do
+        is_expected.to create_file(file_unattended).with_content(
+          %r{Unattended-Upgrade::Package-Whitelist-Strict "true";},
+        ).without_content(
+          %r{Unattended-Upgrade::Package-Whitelist \{},
+        )
+      end
+    end
+
     context 'service management' do
       let(:params) do
         {
