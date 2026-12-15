@@ -4,7 +4,7 @@
 # @param to Email address to send reports to.
 type Unattended_upgrades::Mail = Struct[
   {
-    Optional['report']        => String,
+    Optional['report']        => Enum['always', 'only-on-error', 'on-change'],
     Optional['only_on_error'] => Boolean,
     Optional['to']            => String,
   }

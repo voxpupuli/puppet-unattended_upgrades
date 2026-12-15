@@ -228,7 +228,7 @@ Default value: `{}`
 
 ##### <a name="-unattended_upgrades--verbose"></a>`verbose`
 
-Data type: `Integer[0]`
+Data type: `Integer[0, 3]`
 
 Enable verbose logging.
 
@@ -244,7 +244,7 @@ Default value: `false`
 
 ##### <a name="-unattended_upgrades--days"></a>`days`
 
-Data type: `Array[String[1]]`
+Data type: `Array[Pattern[/\A([0-6]|[^\d]+)\z/]]`
 
 Days of the week to run unattended-upgrades.
 
@@ -385,7 +385,7 @@ Struct[{
     Optional['fix_interrupted_dpkg'] => Boolean,
     Optional['reboot']               => Boolean,
     Optional['reboot_withusers']     => Boolean,
-    Optional['reboot_time']          => String,
+    Optional['reboot_time']          => Pattern[/\A(now|([01]?\d|2[0-3]):[0-5]\d)\z/],
     Optional['remove']               => Boolean,
   }]
 ```
@@ -434,7 +434,7 @@ Alias of
 ```puppet
 Struct[{
     Optional['archive_interval'] => Integer[0],
-    Optional['level']            => Integer[0],
+    Optional['level']            => Variant[Integer[0, 0], Integer[2]],
   }]
 ```
 
@@ -461,7 +461,7 @@ Alias of
 
 ```puppet
 Struct[{
-    Optional['report']        => String,
+    Optional['report']        => Enum['always', 'only-on-error', 'on-change'],
     Optional['only_on_error'] => Boolean,
     Optional['to']            => String,
   }]

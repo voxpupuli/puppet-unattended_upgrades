@@ -11,7 +11,7 @@ type Unattended_upgrades::Auto = Struct[
     Optional['fix_interrupted_dpkg'] => Boolean,
     Optional['reboot']               => Boolean,
     Optional['reboot_withusers']     => Boolean,
-    Optional['reboot_time']          => String,
+    Optional['reboot_time']          => Pattern[/\A(now|([01]?\d|2[0-3]):[0-5]\d)\z/],
     Optional['remove']               => Boolean,
   }
 ]

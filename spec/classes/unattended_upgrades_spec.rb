@@ -407,6 +407,56 @@ describe 'unattended_upgrades' do
 
         it { is_expected.to compile.and_raise_error(%r{expects a match for Unattended_upgrades::Origin}) }
       end
+
+      context 'bad mail[\'report\']' do
+        let :params do
+          {
+            mail: { 'report' => 'sometimes' },
+          }
+        end
+
+        it { is_expected.to compile.and_raise_error(%r{expects a match for Enum}) }
+      end
+
+      context 'bad auto[\'reboot_time\']' do
+        let :params do
+          {
+            auto: { 'reboot_time' => 'tomorrow' },
+          }
+        end
+
+        it { is_expected.to compile.and_raise_error(%r{expects a match for Pattern}) }
+      end
+
+      context 'bad backup[\'level\']' do
+        let :params do
+          {
+            backup: { 'level' => 1 },
+          }
+        end
+
+        it { is_expected.to compile.and_raise_error(%r{expects a value of type Integer\[0, 0\] or Integer\[2\]}) }
+      end
+
+      context 'bad verbose' do
+        let :params do
+          {
+            verbose: 4,
+          }
+        end
+
+        it { is_expected.to compile.and_raise_error(%r{expects an Integer\[0, 3\]}) }
+      end
+
+      context 'bad numeric day' do
+        let :params do
+          {
+            days: ['7'],
+          }
+        end
+
+        it { is_expected.to compile.and_raise_error(%r{expects a match for Pattern}) }
+      end
     end
 
     describe 'n-days settings tests' do
