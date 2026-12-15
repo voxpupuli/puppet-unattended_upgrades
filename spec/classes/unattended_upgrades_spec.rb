@@ -347,6 +347,26 @@ describe 'unattended_upgrades' do
 
         it { is_expected.to compile.and_raise_error(%r{got String}) }
       end
+
+      context 'bad origin with a quote' do
+        let :params do
+          {
+            origins: ['origin=Debian"'],
+          }
+        end
+
+        it { is_expected.to compile.and_raise_error(%r{expects a match for Unattended_upgrades::Origin}) }
+      end
+
+      context 'bad origin with a newline' do
+        let :params do
+          {
+            origins: ["origin=Debian\nfoo"],
+          }
+        end
+
+        it { is_expected.to compile.and_raise_error(%r{expects a match for Unattended_upgrades::Origin}) }
+      end
     end
 
     describe 'n-days settings tests' do
