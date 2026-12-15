@@ -24,7 +24,7 @@ Unattended-Upgrade::Package-Blacklist {
 };
 
 <% unless $unattended_upgrades::whitelist.empty { -%>
-// List of pacakages to only update
+// List of packages to only update
 Unattended-Upgrade::Package-Whitelist {
 <% $unattended_upgrades::whitelist.each |$_package| { -%>
 	"<%= $_package %>";

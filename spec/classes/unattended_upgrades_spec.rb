@@ -215,6 +215,26 @@ describe 'unattended_upgrades' do
       end
     end
 
+    context 'mail with report and only_on_error' do
+      let(:params) do
+        {
+          mail: {
+            'to'            => 'root@localhost',
+            'only_on_error' => false,
+            'report'        => 'always',
+          },
+        }
+      end
+
+      it do
+        is_expected.to create_file(file_unattended).with_content(
+          %r{Unattended-Upgrade::MailReport "always";},
+        ).without_content(
+          %r{Unattended-Upgrade::MailOnlyOnError},
+        )
+      end
+    end
+
     context 'service management' do
       let(:params) do
         {
@@ -404,7 +424,7 @@ describe 'unattended_upgrades' do
         end
       end
 
-      context 'ugrade supports always' do
+      context 'upgrade supports always' do
         let :params do
           {
             upgrade: 'always',
