@@ -192,7 +192,7 @@ Default value: `undef`
 
 Data type: `Integer[0]`
 
-Maximum size of the download in MB.
+Maximum size of the apt package cache in MB.
 
 Default value: `0`
 
