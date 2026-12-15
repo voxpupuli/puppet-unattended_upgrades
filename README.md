@@ -41,8 +41,8 @@ The unattended\_upgrades module automates the configuration of apt package updat
 
 ### Beginning with unattended\_upgrades
 
-All you need to do is include the apt module, `include apt`, and this module,
-`include unattended_upgrades` for it to work.
+All you need to do is include this module, `include unattended_upgrades`.
+It includes the apt module for you.
 
 This module relies on the [apt](https://forge.puppetlabs.com/puppetlabs/apt)
 module and will not work without it.
@@ -108,12 +108,14 @@ altering some of the default settings.
   ```
 
 * `blacklist`(`[]`): A list of packages to **not** automatically upgrade.
+* `whitelist` (`[]`): A list of packages to whitelist for automatic upgrades.
+* `whitelist_strict` (`undef`): Whether to apply the whitelist strictly.
 * `dl_limit`(`undef`): Use a bandwidth limit for downloading, specified in kb/sec.
 * `enable` (`1`): Enable the automatic installation of updates.
 * `install_on_shutdown` (`false`): Install updates on shutdown instead of in the
   background.
 * `mail`: A hash to configure email behaviour with the following possible keys:
-  * `report` (`undef`): Possible values are "always", "only-on-error" or "on-change". Defaults to "on-change". Note that "never" is achieved by not setting any `to` address.
+  * `report` (`undef`): Possible values are "always", "only-on-error" or "on-change". When unset, `only_on_error` decides: `true` maps to "only-on-error", `false` to "on-change". Note that "never" is achieved by not setting any `to` address.
   * `only_on_error` (`true`): Only send mail when something went wrong. Deprecated in unattended-upgrades 1.13 and newer in favor of `report`.
   * `to` (`undef`): Email address to send email too
 
@@ -128,6 +130,7 @@ altering some of the default settings.
   }
   ```
 
+* `sender` (`undef`): Email sender address.
 * `minimal_steps` (`true`): Split the upgrade process into sections to allow
   shutdown during upgrade.
 * `origins`: The repositories from which to automatically upgrade included packages.
@@ -173,6 +176,7 @@ altering some of the default settings.
   ```
 
 * `verbose` (`0`): Send report mail to root.
+* `notify_update` (`false`): Whether changes to the apt configuration trigger an `apt-get update` run.
 * `remove_new_unused_deps` (`undef`): Automatic removal of newly unused dependencies after the upgrade.
 * `remove_unused_kernel` (`undef`): Remove unused automatically installed kernel-related packages.
 * `syslog_enable` (`undef`): Enable logging to syslog. Default is False.
@@ -189,6 +193,9 @@ altering some of the default settings.
     dpkg_options => ['--force-confold'],
   }
   ```
+
+* `service_ensure` (`running`): Whether the unattended-upgrades service should be running.
+* `service_enable` (`true`): Whether the service should be enabled at boot.
 
 ## Limitations
 
