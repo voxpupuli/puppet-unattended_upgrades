@@ -484,7 +484,7 @@ Email address to send reports to.
 
 Validate that the given input is accepted as an `Unattended-Upgrade::Origins-Pattern`.
 
-Alias of `Pattern[/^(origin|codename|label|site|suite|component|archive|[oalcn])=[^,]+(,(origin|codename|label|site|suite|component|archive|[oalcn])=[^,]+)*/]`
+Alias of `Pattern[/\A(origin|codename|label|site|suite|component|archive|[oalcn])=[^,\n"]+(,(origin|codename|label|site|suite|component|archive|[oalcn])=[^,\n"]+)*\z/]`
 
 ### <a name="Unattended_upgrades--Upgradeable_packages"></a>`Unattended_upgrades::Upgradeable_packages`
 
