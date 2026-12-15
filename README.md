@@ -188,6 +188,7 @@ altering some of the default settings.
   class { 'unattended_upgrades':
     dpkg_options => ['--force-confold'],
   }
+  ```
 
 ## Limitations
 
