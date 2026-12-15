@@ -113,7 +113,9 @@ Default value: `undef`
 
 Data type: `Integer[0, 1]`
 
-Enable unattended-upgrades.
+Enable apt's periodic jobs that run updates and unattended upgrades.
+Set this parameter to `0` to disable the periodic update and upgrade jobs.
+This does not disable upgrades performed on shutdown.
 
 Default value: `1`
 
@@ -324,7 +326,11 @@ Default value: `[]`
 
 Data type: `Enum['running', 'stopped']`
 
-Specifies whether the service should be running.
+Specifies whether the `unattended-upgrades` service should be running.
+The service performs upgrades during shutdown (`install_on_shutdown`).
+It is not the periodic upgrade runner: stopping it does not stop the
+periodic upgrades, which come from apt's periodic timers. To disable the
+periodic jobs, set `unattended_upgrades::enable` to `0`.
 
 Default value: `'running'`
 
@@ -332,7 +338,8 @@ Default value: `'running'`
 
 Data type: `Boolean`
 
-Specifies whether the service should be enabled at boot.
+Specifies whether the `unattended-upgrades` service should be enabled at
+boot.
 
 Default value: `true`
 
